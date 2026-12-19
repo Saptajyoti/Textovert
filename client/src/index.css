@@ -738,3 +738,905 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     background-size: 220% 100%;
   }
 }
+
+/* Keep the Burgundy Rose theme consistent regardless of system appearance. */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: light; }
+  html,
+  body,
+  .app-shell {
+    background: #f1dde0;
+    color: #1d1015;
+  }
+
+  .landing,
+  .auth-page,
+  .messenger,
+  .conversation-panel,
+  .conversation-view,
+  .app-rail,
+  .chat-header,
+  .chat-preview,
+  .auth-card,
+  .new-chat-dialog,
+  .group-details-panel,
+  .notification-panel,
+  .notification-settings,
+  .install-prompt,
+  .composer {
+    background: #fffafdf2;
+    color: #1d1015;
+  }
+
+  .landing {
+    background:
+      radial-gradient(circle at 12% 8%, #e6b9b566, transparent 24rem),
+      linear-gradient(145deg, #f1dde0 0%, #fffafd 52%, #e6b9b52e 100%);
+  }
+
+  .auth-page {
+    background: radial-gradient(ellipse at 50% 45%, #d29b9644 0, #f1dde0 60%);
+  }
+
+  .messenger {
+    background:
+      radial-gradient(ellipse at 86% 0%, #d29b9638, transparent 38%),
+      linear-gradient(145deg, #f1dde0, #fffafd);
+  }
+
+  .brand,
+  .hero h1,
+  .auth-heading h1,
+  .panel-header h1,
+  .chat-header-copy strong,
+  .conversation-copy strong,
+  .profile-card strong,
+  .new-chat-heading h2,
+  .group-details-heading h2,
+  .install-prompt strong,
+  .message-bubble p,
+  .message-bubble-mine p {
+    color: #1d1015;
+  }
+
+  .hero-eyebrow,
+  .button-quiet,
+  .search-field,
+  .input-wrap,
+  .composer,
+  .chat-header,
+  .preview-top,
+  .preview-chat-head,
+  .preview-list,
+  .preview-composer,
+  .message-bubble,
+  .reply-preview,
+  .reply-composer-preview,
+  .attachment-card,
+  .message-search-panel,
+  .message-search-input,
+  .typing-indicator,
+  .notification-panel,
+  .notification-settings,
+  .new-chat-dialog,
+  .group-details-panel,
+  .install-prompt {
+    border-color: #d29b96;
+  }
+
+  .hero-eyebrow,
+  .eyebrow,
+  .hero-description,
+  .hero-note,
+  .nav-signin,
+  .site-footer a,
+  .site-footer > span,
+  .site-footer > small,
+  .quiet-note,
+  .auth-heading p,
+  .back-link,
+  .auth-legal,
+  .auth-switch,
+  .auth-footer,
+  .conversation-copy small,
+  .chat-header-copy small,
+  .profile-card small,
+  .preview-person-copy small,
+  .preview-chat-head small,
+  .demo-tag,
+  .thread-status,
+  .install-prompt > span,
+  .input-wrap input,
+  .input-wrap input::placeholder {
+    color: #702b40;
+  }
+
+  .hero-eyebrow {
+    background: #fffafd;
+  }
+
+  .hero h1 span,
+  .text-button,
+  .auth-switch a,
+  .group-message-sender,
+  .lookup-state {
+    color: #a54c61;
+  }
+
+  .brand-mark,
+  .avatar-profile,
+  .button-primary,
+  .button-dark,
+  .send-button,
+  .preview-bubble.sent,
+  .preview-composer i,
+  .invitation-accept,
+  .lookup-action,
+  .conversation-meta i,
+  .conversation-unread-badge,
+  .rail-notification-badge,
+  .mobile-notification-badge {
+    background: #702b40;
+    color: #fffafd;
+  }
+
+  .message-bubble-mine {
+    border-color: #702b40;
+    background: linear-gradient(145deg, #702b40, #421b29);
+  }
+
+  .message-bubble-mine p,
+  .message-bubble-mine small,
+  .message-bubble-mine .message-meta,
+  .message-bubble-mine em {
+    color: #fffafd;
+  }
+
+  .message-thread {
+    background-color: #fffafd;
+  }
+}
+
+/* 05. Burgundy Rose theme */
+:root {
+  color-scheme: light;
+  --ink: #1d1015;
+  --muted: #702b40;
+  --purple: #702b40;
+  --line: #d29b96;
+  --surface: #fffafd;
+  --surface-soft: #f1dde0;
+  --surface-glass: #fffafdf2;
+  --ink-strong: #1d1015;
+  --ink-soft: #702b40;
+  --stroke: #d29b96;
+  --accent: #702b40;
+  --accent-dark: #421b29;
+  --accent-soft: #e6b9b5;
+  --shadow-soft: 0 16px 42px #421b2918;
+}
+
+html,
+body,
+.app-shell,
+.landing,
+.messenger {
+  background-color: #f1dde0;
+  color: #1d1015;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 8%, #e6b9b566, transparent 24rem),
+    linear-gradient(145deg, #f1dde0 0%, #fffafd 52%, #e6b9b52e 100%);
+}
+
+.brand,
+.hero h1,
+.auth-heading h1,
+.panel-header h1,
+.chat-header-copy strong,
+.conversation-copy strong,
+.profile-card strong,
+.new-chat-heading h2,
+.group-details-heading h2 {
+  color: #1d1015;
+}
+
+.brand-mark,
+.avatar-profile,
+.button-primary,
+.preview-bubble.sent,
+.preview-composer i,
+.invitation-accept,
+.lookup-action,
+.send-button,
+.conversation-meta i,
+.conversation-unread-badge,
+.rail-notification-badge,
+.mobile-notification-badge,
+.button-dark {
+  background: #702b40;
+  color: #fffafd;
+  box-shadow: 0 8px 18px #702b4033;
+}
+
+.brand-mark {
+  background: linear-gradient(145deg, #702b40, #421b29);
+}
+
+.button-primary:hover,
+.send-button:hover,
+.button-dark:hover {
+  background: #421b29;
+  box-shadow: 0 10px 22px #421b2944;
+}
+
+.button-quiet,
+.button-secondary,
+.search-field,
+.input-wrap,
+.composer,
+.preview-composer,
+.chat-header,
+.conversation-panel,
+.conversation-view,
+.app-rail,
+.auth-card,
+.chat-preview,
+.new-chat-dialog,
+.notification-panel,
+.notification-settings,
+.group-details-panel,
+.install-prompt {
+  border-color: #d29b96;
+  background-color: #fffafdf2;
+  color: #1d1015;
+}
+
+.hero h1 span,
+.eyebrow,
+.hero-eyebrow,
+.nav-signin:hover,
+.site-footer a:hover,
+.text-button,
+.auth-switch a,
+.rail-action:hover,
+.icon-button:hover,
+.rail-action-active,
+.sample-pill,
+.incoming-invitations h2,
+.conversation-unread .conversation-copy strong,
+.chat-search-active,
+.load-older,
+.empty-art > span,
+.empty-state > .eyebrow,
+.group-members-heading,
+.group-member-chip,
+.group-message-sender,
+.lookup-state,
+.install-prompt > span {
+  color: #702b40;
+}
+
+.hero h1 span {
+  color: #a54c61;
+}
+
+.hero-eyebrow,
+.hero-description,
+.hero-note,
+.nav-signin,
+.site-footer a,
+.site-footer > span,
+.site-footer > small,
+.quiet-note,
+.auth-heading p,
+.back-link,
+.auth-legal,
+.auth-switch,
+.auth-footer,
+.conversation-copy small,
+.chat-header-copy small,
+.profile-card small,
+.preview-person-copy small,
+.preview-chat-head small,
+.demo-tag,
+.panel-bottom-note,
+.field,
+.forgot-row,
+.auth-legal,
+.empty-state > p,
+.empty-disclaimer,
+.thread-status {
+  color: #702b40;
+}
+
+.hero-eyebrow,
+.button-quiet,
+.auth-card,
+.chat-preview,
+.install-prompt,
+.new-chat-dialog,
+.notification-panel,
+.notification-settings,
+.group-details-panel {
+  box-shadow: 0 18px 50px #421b2920;
+}
+
+.preview-glow {
+  background: radial-gradient(ellipse at 48% 55%, #d29b9666 0%, #e6b9b580 40%, #f1dde000 73%);
+}
+
+.preview-person.selected,
+.conversation-item:hover,
+.conversation-active,
+.conversation-active:hover,
+.rail-action-active,
+.profile-signout:hover,
+.search-field:focus-within,
+.input-wrap:focus-within,
+.group-candidate,
+.group-details-summary,
+.user-lookup-result,
+.empty-art > span,
+.reaction-picker,
+.message-search-result:hover,
+.message-search-result:focus-visible {
+  border-color: #d29b96;
+  background: linear-gradient(110deg, #f1dde0, #fffafd);
+  box-shadow: inset 2px 0 #702b40;
+}
+
+.search-field:focus-within,
+.input-wrap:focus-within,
+.group-form .field > input:focus,
+.group-form .field > textarea:focus,
+.composer:focus-within {
+  border-color: #a54c61;
+  box-shadow: 0 0 0 4px #a54c611f;
+}
+
+.input-wrap input:focus,
+.input-wrap input:focus-visible,
+.search-field input:focus,
+.search-field input:focus-visible,
+.message-search-input input:focus,
+.message-search-input input:focus-visible,
+.composer input:focus,
+.composer input:focus-visible {
+  outline: none;
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.input-wrap input:-webkit-autofill,
+.input-wrap input:-webkit-autofill:hover,
+.input-wrap input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1d1015;
+  caret-color: #1d1015;
+  transition: background-color 9999s ease-in-out 0s;
+  -webkit-box-shadow: 0 0 0 1000px #fffafd inset;
+}
+
+.input-wrap input {
+  background: transparent !important;
+  color: #1d1015 !important;
+  -webkit-text-fill-color: #1d1015 !important;
+  caret-color: #702b40;
+  opacity: 1;
+  text-shadow: none;
+}
+
+.input-wrap input::placeholder {
+  color: #702b40;
+  opacity: .72;
+  -webkit-text-fill-color: #702b40;
+}
+
+.app-rail {
+  background: #e6b9b5d9;
+}
+
+.conversation-panel {
+  background: #fffafdf2;
+}
+
+.conversation-view,
+.chat-header {
+  background: #fffafdf2;
+}
+
+.chat-header,
+.preview-top,
+.preview-chat-head,
+.preview-list,
+.composer,
+.search-field,
+.profile-card,
+.panel-bottom-note,
+.site-footer,
+.notification-panel-header,
+.notification-settings-header,
+.notification-preference,
+.browser-notification-setting,
+.group-member-row,
+.group-edit-form {
+  border-color: #d29b96;
+}
+
+.messenger {
+  background:
+    radial-gradient(ellipse at 86% 0%, #d29b9638, transparent 38%),
+    linear-gradient(145deg, #f1dde0, #fffafd);
+}
+
+.message-thread {
+  background-color: #fffafd;
+  background-image: radial-gradient(#d29b9675 .65px, transparent .65px);
+  background-size: 21px 21px;
+}
+
+.message-bubble {
+  border-color: #d29b96;
+  background: #fffafdf5;
+  box-shadow: 0 5px 16px #421b2912;
+}
+
+.message-bubble-mine {
+  border-color: #702b40;
+  background: linear-gradient(145deg, #702b40, #421b29);
+}
+
+.message-bubble-mine p,
+.message-bubble-mine small,
+.message-bubble-mine .message-meta,
+.message-bubble-mine em,
+.message-bubble-mine .message-reaction-count {
+  color: #fffafd;
+}
+
+.message-bubble p,
+.attachment-file-copy strong,
+.message-search-result,
+.chat-header-copy strong {
+  color: #1d1015;
+}
+
+.composer {
+  background: #fffafdf5;
+  box-shadow: 0 10px 28px #421b2918;
+}
+
+.send-button {
+  background: #702b40;
+  box-shadow: 0 4px 11px #702b4040;
+}
+
+.composer-icon,
+.icon-button,
+.rail-action,
+.attachment-download,
+.group-member-actions button,
+.group-mute-button,
+.group-leave-button {
+  color: #702b40;
+}
+
+.composer-icon:hover,
+.icon-button:hover,
+.rail-action:hover,
+.attachment-download:hover,
+.group-member-actions button:hover,
+.group-mute-button:hover,
+.group-leave-button:hover {
+  background: #f1dde0;
+  color: #421b29;
+}
+
+.unread-dot,
+.presence-online,
+.connection-connected,
+.online-dot {
+  background: #a54c61;
+}
+
+.unread-divider,
+.unread-divider span {
+  color: #702b40;
+  background: #f1dde0;
+}
+
+.message-reactions .reaction-chip,
+.reaction-picker,
+.reply-preview,
+.reply-composer-preview,
+.attachment-card,
+.attachment-preview,
+.typing-indicator,
+.load-older,
+.message-search-panel,
+.message-search-input,
+.new-chat-dialog,
+.group-details-panel,
+.notification-panel,
+.notification-settings {
+  border-color: #d29b96;
+  background: #fffafdf5;
+}
+
+.message-reactions .reaction-selected {
+  border-color: #702b40;
+  background: #f1dde0;
+}
+
+.form-notice-success,
+.invite-notice {
+  border-color: #d29b96;
+  background: #fffaf8;
+  color: #702b40;
+}
+
+.form-notice,
+.invite-error,
+.chat-page-error,
+.profile-error {
+  border-color: #a54c61;
+  color: #702b40;
+}
+
+.auth-page {
+  background:
+    radial-gradient(ellipse at 50% 45%, #d29b9644 0, #f1dde0 60%);
+}
+
+.network-banner {
+  border-color: #d29b96;
+  background: #f1dde0;
+  color: #421b29;
+}
+
+.skeleton-avatar,
+.skeleton-copy i,
+.message-skeleton {
+  background: linear-gradient(100deg, #e6b9b5 22%, #fffafd 42%, #e6b9b5 62%);
+  background-size: 220% 100%;
+}
+
+:root {
+  --glass-pointer-x: 50vw;
+  --glass-pointer-y: 18vh;
+  --glass-edge: #fffafdb8;
+  --glass-shadow: #421b2918;
+}
+
+.auth-card,
+.chat-preview,
+.conversation-panel,
+.app-rail,
+.chat-header,
+.composer,
+.message-bubble,
+.attachment-card,
+.attachment-preview,
+.reply-preview,
+.reply-composer-preview,
+.typing-indicator,
+.search-field,
+.input-wrap,
+.message-search-input,
+.new-chat-dialog,
+.group-details-panel,
+.group-candidate,
+.group-details-summary,
+.invitation-card,
+.user-lookup-result,
+.notification-panel,
+.notification-settings,
+.notification-preference,
+.browser-notification-setting,
+.install-prompt,
+.preview-composer,
+.button-quiet,
+.load-older {
+  border-color: #d29b968c;
+  background-color: #fffafdc9;
+  background-image:
+    radial-gradient(
+      620px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+      #ffffff66 0%,
+      #ffffff1c 32%,
+      transparent 72%
+    ),
+    linear-gradient(145deg, #fffafdba, #f1dde06b);
+  background-attachment: fixed;
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  box-shadow: inset 0 1px 0 #ffffffc7, 0 12px 32px var(--glass-shadow);
+  transition:
+    background-color .24s ease,
+    border-color .24s ease,
+    box-shadow .24s ease,
+    backdrop-filter .24s ease,
+    transform .24s ease;
+}
+
+.app-rail {
+  background-color: #e6b9b5b8;
+  background-image:
+    radial-gradient(
+      520px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+      #fffafda1 0%,
+      #fffafd24 36%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, #e6b9b5bd, #f1dde099);
+}
+
+.conversation-panel {
+  background-color: #fffafdd9;
+  background-image:
+    radial-gradient(
+      560px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+      #ffffff70 0%,
+      #ffffff20 36%,
+      transparent 72%
+    ),
+    linear-gradient(155deg, #fffafdef, #f1dde08c);
+}
+
+.chat-header,
+.composer,
+.search-field,
+.input-wrap,
+.message-search-input,
+.preview-composer,
+.notification-preference,
+.browser-notification-setting,
+.group-candidate,
+.group-details-summary,
+.invitation-card,
+.user-lookup-result,
+.load-older {
+  background-color: #fffafde0;
+  border-color: #d29b96a6;
+}
+
+.message-bubble {
+  background-color: #fffafdcc;
+  background-image:
+    radial-gradient(
+      460px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+      #ffffff75 0%,
+      #ffffff1c 38%,
+      transparent 74%
+    ),
+    linear-gradient(145deg, #fffafdcc, #f1dde080);
+}
+
+.message-bubble-mine {
+  border-color: #a54c61a8;
+  background-color: #702b40e8;
+  background-image:
+    radial-gradient(
+      440px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+      #f1dde055 0%,
+      #f1dde00c 40%,
+      transparent 74%
+    ),
+    linear-gradient(145deg, #702b40f2, #421b29f2);
+}
+
+.message-bubble-mine p,
+.message-bubble-mine small,
+.message-bubble-mine .message-meta,
+.message-bubble-mine em,
+.message-bubble-mine .message-reaction-count {
+  color: #fffafd;
+}
+
+.new-chat-dialog,
+.group-details-panel,
+.notification-settings {
+  background-color: #fffafde8;
+  background-image:
+    radial-gradient(
+      720px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+      #ffffff80 0%,
+      #ffffff20 36%,
+      transparent 72%
+    ),
+    linear-gradient(145deg, #fffafdf2, #f1dde099);
+  box-shadow:
+    inset 0 1px 0 #ffffffd9,
+    0 28px 80px #421b2930,
+    0 1px 0 #ffffffa6;
+}
+
+.button-quiet,
+.load-older {
+  color: #421b29;
+}
+
+.button-primary,
+.button-dark,
+.send-button,
+.invitation-accept,
+.lookup-action {
+  border: 1px solid #a54c61a6;
+  background-image: linear-gradient(145deg, #ffffff24, transparent 56%);
+  box-shadow:
+    inset 0 1px 0 #ffffff42,
+    0 8px 20px #421b2938;
+}
+
+.icon-button,
+.rail-action,
+.composer-icon,
+.visibility-button,
+.group-member-actions button,
+.profile-signout,
+.install-dismiss {
+  transition:
+    background-color .2s ease,
+    color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+
+.icon-button:hover,
+.rail-action:hover,
+.composer-icon:hover,
+.visibility-button:hover,
+.group-member-actions button:hover,
+.profile-signout:hover,
+.install-dismiss:hover {
+  background-color: #e6b9b566;
+  box-shadow: inset 0 1px 0 #ffffffa6, 0 4px 14px #421b291c;
+}
+
+.conversation-item:hover,
+.conversation-active,
+.conversation-active:hover,
+.preview-person.selected,
+.message-search-result:hover,
+.message-search-result:focus-visible,
+.notification-item:hover,
+.notification-unread {
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: inset 0 1px 0 #ffffffb3, inset 3px 0 #702b40;
+}
+
+.conversation-item:hover,
+.preview-person.selected {
+  background-color: #fffafda6;
+  background-image: radial-gradient(
+    420px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+    #ffffff70,
+    transparent 74%
+  );
+  background-attachment: fixed;
+}
+
+.install-prompt {
+  border-color: #d29b96;
+  background-color: #fffafde8;
+}
+
+.install-prompt strong,
+.install-prompt > span {
+  color: #421b29;
+}
+
+.site-nav,
+.auth-topbar,
+.site-footer {
+  background-image:
+    radial-gradient(
+      520px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+      #ffffff4d 0%,
+      transparent 72%
+    );
+  background-attachment: fixed;
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+}
+
+.site-nav,
+.auth-topbar {
+  border-bottom: 1px solid #d29b9640;
+}
+
+.site-footer {
+  border-top: 1px solid #d29b9666;
+}
+
+.hero-eyebrow,
+.sample-pill,
+.group-member-chip {
+  background-color: #fffafdb8;
+  background-image: radial-gradient(
+    400px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+    #ffffff70,
+    transparent 74%
+  );
+  background-attachment: fixed;
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  box-shadow: inset 0 1px 0 #ffffffc7, 0 5px 16px #421b2912;
+}
+
+.preview-list-title,
+.preview-person-copy strong,
+.preview-chat-head strong {
+  color: #1d1015;
+}
+
+.preview-bubble:not(.sent) {
+  border: 1px solid #d29b9680;
+  background-color: #f1dde0d9;
+  background-image:
+    radial-gradient(
+      420px circle at var(--glass-pointer-x) var(--glass-pointer-y),
+      #ffffff75,
+      transparent 74%
+    );
+  background-attachment: fixed;
+}
+
+.preview-bubble:not(.sent) > small {
+  color: #702b40;
+}
+
+.preview-bubble:not(.sent) > span {
+  color: #1d1015;
+}
+
+@media (hover: hover) {
+  .auth-card:hover,
+  .chat-preview:hover,
+  .new-chat-dialog:hover,
+  .group-details-panel:hover,
+  .notification-settings:hover {
+    border-color: #d29b96;
+    box-shadow:
+      inset 0 1px 0 #ffffffeb,
+      0 32px 88px #421b2926,
+      0 1px 0 #ffffffa6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card,
+  .chat-preview,
+  .conversation-panel,
+  .app-rail,
+  .chat-header,
+  .composer,
+  .message-bubble,
+  .attachment-card,
+  .attachment-preview,
+  .reply-preview,
+  .reply-composer-preview,
+  .typing-indicator,
+  .search-field,
+  .input-wrap,
+  .message-search-input,
+  .new-chat-dialog,
+  .group-details-panel,
+  .group-candidate,
+  .group-details-summary,
+  .invitation-card,
+  .user-lookup-result,
+  .notification-panel,
+  .notification-settings,
+  .notification-preference,
+  .browser-notification-setting,
+  .install-prompt,
+  .preview-composer,
+  .button-quiet,
+  .load-older {
+    transition: none;
+  }
+}

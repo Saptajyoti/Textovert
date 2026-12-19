@@ -143,6 +143,28 @@ function PwaControls() {
 }
 
 export default function App() {
+  useEffect(() => {
+    let frame = 0
+
+    function updateGlassPointer(event) {
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(() => {
+        const root = document.documentElement
+        root.style.setProperty('--glass-pointer-x', `${event.clientX}px`)
+        root.style.setProperty('--glass-pointer-y', `${event.clientY}px`)
+      })
+    }
+
+    window.addEventListener('pointermove', updateGlassPointer, { passive: true })
+    window.addEventListener('pointerdown', updateGlassPointer, { passive: true })
+
+    return () => {
+      window.removeEventListener('pointermove', updateGlassPointer)
+      window.removeEventListener('pointerdown', updateGlassPointer)
+      window.cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="app-shell">

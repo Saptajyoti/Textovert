@@ -5,12 +5,23 @@ import { useAuth } from '../../contexts/useAuth.js'
 import { supabase } from '../../lib/supabase.js'
 import Brand from './Brand.jsx'
 
+const LOCAL_DEMO_EMAIL = 'demo@localhost.test'
+
 function readableAuthError(error) {
   const message = error?.message || 'Authentication could not be completed. Please try again.'
   if (/invalid login credentials/i.test(message)) return 'Email or password is incorrect.'
   if (/email not confirmed/i.test(message)) return 'Confirm your email using the link we sent before signing in.'
   if (/user already registered/i.test(message)) return 'An account with this email already exists. Try signing in instead.'
   return message
+}
+
+function isLocalSupabaseUrl(value) {
+  try {
+    const hostname = new URL(value).hostname
+    return ['localhost', '127.0.0.1', '::1', '[::1]'].includes(hostname)
+  } catch {
+    return false
+  }
 }
 
 export default function AuthPage({ mode }) {
@@ -46,6 +57,16 @@ export default function AuthPage({ mode }) {
     const password = String(formData.get('password') || '')
     const username = String(formData.get('username') || '').trim().toLowerCase()
     const confirmation = String(formData.get('confirmPassword') || '')
+
+    if (
+      import.meta.env.DEV
+      && !isRegister
+      && email === LOCAL_DEMO_EMAIL
+      && !isLocalSupabaseUrl(import.meta.env.VITE_SUPABASE_URL)
+    ) {
+      setError('The demo account exists only in local Supabase, but this app is configured for a hosted project. Start and configure local Supabase, then seed the demo account.')
+      return
+    }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError('Enter a valid email address.')
@@ -155,19 +176,19 @@ export default function AuthPage({ mode }) {
           {showingProfileRecovery ? (
             <label className="field">
               <span>Username</span>
-              <span className="input-wrap"><UserRound size={17} /><input name="recoveryUsername" autoComplete="username" placeholder="3–32 letters, numbers, or underscores" minLength={3} maxLength={32} value={recoveryUsername || user?.user_metadata?.username || ''} onChange={(event) => setRecoveryUsername(event.target.value)} required /></span>
+              <span className="input-wrap"><UserRound size={17} /><input name="recoveryUsername" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck="false" placeholder="3–32 letters, numbers, or underscores" minLength={3} maxLength={32} value={recoveryUsername || user?.user_metadata?.username || ''} onChange={(event) => setRecoveryUsername(event.target.value)} required /></span>
             </label>
           ) : (
             <>
               {isRegister && (
                 <label className="field">
                   <span>Username</span>
-                  <span className="input-wrap"><UserRound size={17} /><input name="username" autoComplete="username" placeholder="How should we call you?" minLength={3} maxLength={32} pattern="[a-zA-Z0-9_]{3,32}" title="Use 3–32 letters, numbers, or underscores." required /></span>
+                  <span className="input-wrap"><UserRound size={17} /><input name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck="false" placeholder="How should we call you?" minLength={3} maxLength={32} pattern="[a-zA-Z0-9_]{3,32}" title="Use 3–32 letters, numbers, or underscores." required /></span>
                 </label>
               )}
               <label className="field">
                 <span>Email address</span>
-                <span className="input-wrap"><Mail size={17} /><input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></span>
+                <span className="input-wrap"><Mail size={17} /><input name="email" type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck="false" placeholder="you@example.com" required /></span>
               </label>
               <label className="field">
                 <span>Password</span>

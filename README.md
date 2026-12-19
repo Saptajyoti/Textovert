@@ -189,6 +189,36 @@ npm run dev:server
 - Use the frontend and API origins printed/configured for your local Vite and Express processes. Set `VITE_API_URL` to the Express origin and `CLIENT_URL` to the Vite origin in their respective `.env` files; the application does not supply implicit localhost URL defaults.
 - Check `/api/health` and `/api/ready` on the configured API origin.
 
+### Local Supabase demo account
+
+The demo account is created only in a local Supabase instance. It does not use or create a user in the hosted Supabase project.
+
+1. Install and start Docker Desktop and the Supabase CLI.
+2. From the repository root, prepare the CLI migration folder from the source migrations:
+
+   ```powershell
+   npm run local:supabase:prepare
+   ```
+
+3. Start the local stack and apply the migrations. **`supabase db reset` deletes and rebuilds the local database.**
+
+   ```powershell
+   supabase start
+   supabase db reset
+   ```
+
+4. Configure ignored, local-only environment files and create the demo user:
+
+   ```powershell
+   npm run local:supabase:configure
+   npm run local:supabase:seed-demo
+   npm run dev
+   ```
+
+Use **`demo@localhost.test`** / **`TextovertDemoLocal26!`** to sign in at the local frontend. The configure and seed scripts verify that the Supabase API URL is a loopback address and refuse hosted URLs. The configure script does not print the service-role key; it saves it only in ignored `server/.env.local`. `client/.env.local` contains only the local API URL and publishable/anon key. If Vite selects a different port, add that local origin to `server/.env.local`'s `CLIENT_URL`.
+
+The CLI migration copies under `supabase/migrations/` are generated and ignored; `database/migrations/` remains the source of truth. This local demo account starts with no conversations or messages.
+
 The readiness endpoint reports `not_ready` until `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and at least one valid `CLIENT_URL` are configured. The health endpoint only reports API process health; readiness does not test a live Supabase query. Protected messaging endpoints require an `Authorization: Bearer <access-token>` header:
 
 - `GET /api/conversations` — accepted private conversations for the signed-in user

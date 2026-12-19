@@ -1,4 +1,7 @@
 require('dotenv').config()
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config({ path: '.env.local', override: true })
+}
 
 const http = require('node:http')
 const app = require('./src/app')

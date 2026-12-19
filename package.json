@@ -10,6 +10,9 @@
     "dev": "concurrently -k -n client,server -c cyan,magenta \"npm:dev:client\" \"npm:dev:server\"",
     "dev:client": "npm run dev --workspace client",
     "dev:server": "npm run dev --workspace server",
+    "local:supabase:prepare": "node scripts/prepare-local-supabase-migrations.js",
+    "local:supabase:configure": "node scripts/configure-local-supabase.js",
+    "local:supabase:seed-demo": "node scripts/seed-local-demo.js",
     "build": "npm run build --workspace client",
     "lint": "npm run lint --workspace client && npm run lint --workspace server"
   },
