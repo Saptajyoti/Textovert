@@ -1162,7 +1162,10 @@ export default function ChatPage() {
     <main className={`messenger${showMobileConversation ? ' mobile-conversation-open' : ''}`}>
       <aside className="app-rail">
         <Brand compact />
-        <button className="rail-action rail-action-active" aria-label="Messages"><MessageCircle size={19} /></button>
+        <button
+          className={`rail-action${!notificationsOpen && !notificationSettingsOpen ? ' rail-action-active' : ''}`}
+          aria-label="Messages"
+        ><MessageCircle size={19} /></button>
         <button className="rail-action" aria-label="Create a group" title="Create a group" onClick={() => setShowGroupCreate(true)}><Users size={19} /></button>
         <div className="rail-spacer" />
         <button
