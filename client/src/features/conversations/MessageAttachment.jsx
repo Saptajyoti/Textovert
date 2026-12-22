@@ -3,7 +3,27 @@ import { Download, FileText, Image as ImageIcon, LoaderCircle, X } from 'lucide-
 import { formatFileSize } from './attachments.js'
 import { messagingRequest } from '../../lib/messaging.js'
 
+const SIGNED_URL_TTL_MS = 4 * 60 * 1000 // Refresh slightly before 5-min server expiry
+const signedUrlCache = new Map()
+
+async function getSignedUrl(messageId, forceRefresh = false) {
+  const cached = signedUrlCache.get(messageId)
+  if (!forceRefresh && cached && cached.expiresAt > Date.now()) {
+    return cached.url
+  }
+  const result = await messagingRequest('/conversations/media/sign', {
+    method: 'POST',
+    body: JSON.stringify({ messageId }),
+  })
+  signedUrlCache.set(messageId, {
+    url: result.url,
+    expiresAt: Date.now() + SIGNED_URL_TTL_MS,
+  })
+  return result.url
+}
+
 export default function MessageAttachment({ message }) {
+  const isImage = message.message_type === 'image'
   const [signedUrl, setSignedUrl] = useState('')
   const [loadError, setLoadError] = useState('')
   const [downloading, setDownloading] = useState(false)
@@ -11,17 +31,17 @@ export default function MessageAttachment({ message }) {
   const imageDialogRef = useRef(null)
 
   useEffect(() => {
+    if (!isImage) return undefined
     let active = true
-    messagingRequest('/conversations/media/sign', {
-      method: 'POST',
-      body: JSON.stringify({ messageId: message.id }),
-    }).then((result) => {
-      if (active) setSignedUrl(result.url)
-    }).catch((error) => {
-      if (active) setLoadError(error.message)
-    })
+    getSignedUrl(message.id)
+      .then((url) => {
+        if (active) setSignedUrl(url)
+      })
+      .catch((error) => {
+        if (active) setLoadError(error.message)
+      })
     return () => { active = false }
-  }, [message.id])
+  }, [isImage, message.id])
 
   useEffect(() => {
     if (!showImage) return undefined
@@ -33,14 +53,11 @@ export default function MessageAttachment({ message }) {
   }, [showImage])
 
   async function downloadFile() {
-    if (!signedUrl || downloading) return
+    if (downloading) return
     setDownloading(true)
     setLoadError('')
     try {
-      const { url } = await messagingRequest('/conversations/media/sign', {
-        method: 'POST',
-        body: JSON.stringify({ messageId: message.id }),
-      })
+      const url = await getSignedUrl(message.id, true)
       const response = await fetch(url)
       if (!response.ok) throw new Error('The attachment could not be downloaded.')
       const objectUrl = URL.createObjectURL(await response.blob())
@@ -58,12 +75,32 @@ export default function MessageAttachment({ message }) {
     }
   }
 
-  if (message.message_type === 'image') {
+  async function openLightbox() {
+    try {
+      const freshUrl = await getSignedUrl(message.id)
+      setSignedUrl(freshUrl)
+      setShowImage(true)
+    } catch (error) {
+      setLoadError(error.message)
+    }
+  }
+
+  if (isImage) {
     return (
       <>
         {signedUrl ? (
-          <button className="attachment-image-button" type="button" onClick={() => setShowImage(true)} aria-label={`View image ${message.attachment_name}`}>
-            <img className="attachment-image" src={signedUrl} alt={message.attachment_name} loading="lazy" />
+          <button
+            className="attachment-image-button"
+            type="button"
+            onClick={openLightbox}
+            aria-label={`View image ${message.attachment_name}`}
+          >
+            <img
+              className="attachment-image"
+              src={signedUrl}
+              alt={message.attachment_name}
+              loading="lazy"
+            />
           </button>
         ) : (
           <div className="attachment-unavailable">
@@ -71,15 +108,35 @@ export default function MessageAttachment({ message }) {
           </div>
         )}
         {showImage && (
-          <dialog ref={imageDialogRef} className="image-viewer" aria-label={message.attachment_name} onCancel={(event) => {
-            event.preventDefault()
-            setShowImage(false)
-          }} onClick={(event) => {
-            if (event.target === event.currentTarget) setShowImage(false)
-          }}>
-            <button type="button" className="image-viewer-close" onClick={() => setShowImage(false)} aria-label="Close image viewer" autoFocus><X size={20} /></button>
+          <dialog
+            ref={imageDialogRef}
+            className="image-viewer"
+            aria-label={message.attachment_name}
+            onCancel={(event) => {
+              event.preventDefault()
+              setShowImage(false)
+            }}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setShowImage(false)
+            }}
+          >
+            <button
+              type="button"
+              className="image-viewer-close"
+              onClick={() => setShowImage(false)}
+              aria-label="Close image viewer"
+              autoFocus
+            >
+              <X size={20} />
+            </button>
             <img src={signedUrl} alt={message.attachment_name} />
-            <button type="button" className="image-viewer-download" onClick={downloadFile} disabled={downloading} aria-label={`Download ${message.attachment_name}`}>
+            <button
+              type="button"
+              className="image-viewer-download"
+              onClick={downloadFile}
+              disabled={downloading}
+              aria-label={`Download ${message.attachment_name}`}
+            >
               {downloading ? <LoaderCircle className="loading-icon" size={17} /> : <Download size={17} />}
             </button>
           </dialog>
@@ -91,12 +148,22 @@ export default function MessageAttachment({ message }) {
 
   return (
     <div className="attachment-card">
-      <span className="attachment-file-icon">{message.attachment_mime === 'application/pdf' || message.attachment_mime === 'text/plain' ? <FileText size={17} /> : <ImageIcon size={17} />}</span>
+      <span className="attachment-file-icon">
+        {message.attachment_mime === 'application/pdf' || message.attachment_mime === 'text/plain'
+          ? <FileText size={17} aria-hidden="true" />
+          : <ImageIcon size={17} aria-hidden="true" />}
+      </span>
       <span className="attachment-file-copy">
         <strong title={message.attachment_name}>{message.attachment_name}</strong>
         <small>{message.attachment_mime?.split('/').at(-1)?.toUpperCase()} · {formatFileSize(message.attachment_size)}</small>
       </span>
-      <button type="button" className="attachment-download" onClick={downloadFile} disabled={!signedUrl || downloading} aria-label={`Download ${message.attachment_name}`}>
+      <button
+        type="button"
+        className="attachment-download"
+        onClick={downloadFile}
+        disabled={downloading}
+        aria-label={`Download ${message.attachment_name}`}
+      >
         {downloading ? <LoaderCircle className="loading-icon" size={16} /> : <Download size={16} />}
       </button>
       {loadError && <span className="attachment-error" role="status">{loadError}</span>}

@@ -1,14 +1,15 @@
-import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { Download, WifiOff, X } from 'lucide-react'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Download, LoaderCircle, WifiOff, X } from 'lucide-react'
 import { useAuth } from './contexts/useAuth.js'
 import ProtectedRoute from './components/common/ProtectedRoute.jsx'
+import GlassFilters from './components/ui/GlassFilters.jsx'
 
 const LandingPage = lazy(() => import('./pages/LandingPage.jsx'))
 const LoginPage = lazy(() => import('./pages/LoginPage.jsx'))
 const RegisterPage = lazy(() => import('./pages/RegisterPage.jsx'))
 const ChatPage = lazy(() => import('./pages/ChatPage.jsx'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 
 function AuthSessionRedirect() {
   const { user, authLoading, profileStatus } = useAuth()
@@ -123,63 +124,65 @@ function PwaControls() {
         </div>
       )}
       {installPrompt && (
-        <aside className="install-prompt" aria-label="Install Textovert">
-          <span><Download size={17} aria-hidden="true" /><strong>Keep Textovert close</strong></span>
-          <button type="button" className="button button-primary button-small" onClick={installApp}>Install</button>
+        <aside className="install-prompt glass-crystal glass-grain" aria-label="Install Textovert">
+          <span className="install-prompt-copy">
+            <Download size={16} aria-hidden="true" />
+            <strong>Keep Textovert close</strong>
+          </span>
+          <button type="button" className="btn btn-primary btn-sm" onClick={installApp}>
+            Install
+          </button>
           <button
             type="button"
-            className="icon-button install-dismiss"
+            className="icon-btn"
             onClick={() => {
               installPromptRef.current = null
               setInstallPrompt(null)
             }}
             aria-label="Dismiss install prompt"
-          ><X size={17} /></button>
-          {installError && <p role="status">{installError}</p>}
+          >
+            <X size={16} />
+          </button>
+          {installError && <p className="install-prompt-error" role="status">{installError}</p>}
         </aside>
       )}
     </>
   )
 }
 
-export default function App() {
-  useEffect(() => {
-    let frame = 0
-
-    function updateGlassPointer(event) {
-      window.cancelAnimationFrame(frame)
-      frame = window.requestAnimationFrame(() => {
-        const root = document.documentElement
-        root.style.setProperty('--glass-pointer-x', `${event.clientX}px`)
-        root.style.setProperty('--glass-pointer-y', `${event.clientY}px`)
-      })
-    }
-
-    window.addEventListener('pointermove', updateGlassPointer, { passive: true })
-    window.addEventListener('pointerdown', updateGlassPointer, { passive: true })
-
-    return () => {
-      window.removeEventListener('pointermove', updateGlassPointer)
-      window.removeEventListener('pointerdown', updateGlassPointer)
-      window.cancelAnimationFrame(frame)
-    }
-  }, [])
-
+function RouteFallback() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="app-shell">
+    <div className="auth-loading" role="status">
+      <span className="auth-loading-inner glass-tint">
+        <LoaderCircle className="loading-icon" size={16} aria-hidden="true" />
+        Loading Textovert…
+      </span>
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <div className="app-shell">
+      <GlassFilters />
+      <div className="ambient-mesh" aria-hidden="true">
+        <div className="ambient-orb ambient-orb-1" />
+        <div className="ambient-orb ambient-orb-2" />
+        <div className="ambient-orb ambient-orb-3" />
+      </div>
+      <div className="app-content">
         <PwaControls />
         <AuthSessionRedirect />
-        <Suspense fallback={<div className="auth-loading" role="status">Loading Textovert…</div>}>
+        <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
-            <Route path="*" element={<LandingPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </div>
-    </MotionConfig>
+    </div>
   )
 }

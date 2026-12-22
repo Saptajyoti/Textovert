@@ -54,6 +54,7 @@ export function AuthProvider({ children }) {
   const [profileStatus, setProfileStatus] = useState('idle')
   const [profileError, setProfileError] = useState('')
   const activeUserId = useRef(null)
+  const readyUserId = useRef(null)
 
   const ensureProfile = useCallback(async (user, username) => {
     if (!user) throw new Error('Sign in before setting up your profile.')
@@ -64,16 +65,20 @@ export function AuthProvider({ children }) {
       profileRequests.set(user.id, request)
     }
 
-    if (activeUserId.current === user.id) {
+    if (activeUserId.current === user.id && readyUserId.current !== user.id) {
       setProfileStatus('loading')
       setProfileError('')
     }
     try {
       const profile = await request
-      if (activeUserId.current === user.id) setProfileStatus('ready')
+      if (activeUserId.current === user.id) {
+        readyUserId.current = user.id
+        setProfileStatus('ready')
+      }
       return profile
     } catch (error) {
       if (activeUserId.current === user.id) {
+        readyUserId.current = null
         setProfileStatus('error')
         setProfileError(error.message)
       }
@@ -87,17 +92,32 @@ export function AuthProvider({ children }) {
     if (!supabase) return undefined
 
     const pendingProfileTimers = new Set()
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      activeUserId.current = nextSession?.user?.id ?? null
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      const nextUserId = nextSession?.user?.id ?? null
+      const userChanged = activeUserId.current !== nextUserId
+      activeUserId.current = nextUserId
       setSession(nextSession)
       setAuthLoading(false)
+
       if (!nextSession?.user) {
+        readyUserId.current = null
         setProfileStatus('idle')
         setProfileError('')
         return
       }
 
-      setProfileStatus('loading')
+      // Avoid unmounting ChatPage during background token refreshes or user metadata updates
+      // for the same already-verified user.
+      if (!userChanged && readyUserId.current === nextUserId && event === 'TOKEN_REFRESHED') {
+        return
+      }
+      if (!userChanged && readyUserId.current === nextUserId && event === 'SIGNED_IN') {
+        return
+      }
+
+      if (userChanged || readyUserId.current !== nextUserId) {
+        setProfileStatus('loading')
+      }
       const timer = window.setTimeout(() => {
         pendingProfileTimers.delete(timer)
         ensureProfile(nextSession.user).catch((error) => {

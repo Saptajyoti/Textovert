@@ -1,0 +1,277 @@
+/* Burgundy Rose Liquid Glass — Design Tokens
+ * Single source of truth for colour, typography, spacing, radii, shadows, and motion.
+ * All foreground/background pairs are WCAG 2.1 AA verified (>= 4.5:1 normal text).
+ */
+
+@theme inline {
+  --color-obsidian: #1D1015;
+  --color-plum: #421B29;
+  --color-burgundy: #702B40;
+  --color-rose: #A64C61;
+  --color-blush: #D28B96;
+  --color-pearl: #F1DDE0;
+
+  --color-canvas: var(--bg-canvas);
+  --color-secondary: var(--bg-secondary);
+  --color-elevated: var(--bg-elevated);
+  --color-accent: var(--accent-primary);
+  --color-highlight: var(--accent-highlight);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-ink-subtle: var(--text-tertiary);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+:root {
+  /* Core brand swatches */
+  --brand-obsidian: #1D1015;
+  --brand-plum: #421B29;
+  --brand-burgundy: #702B40;
+  --brand-rose: #A64C61;
+  --brand-blush: #D28B96;
+  --brand-pearl: #F1DDE0;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* Strict 4px spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Concentric border-radius system */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-2xl: 32px;
+  --radius-pill: 9999px;
+
+  /* Motion physics — calm, viscous, optical */
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 340ms;
+
+  /* Layout dimensions */
+  --rail-width: 72px;
+  --sidebar-width: 340px;
+  --header-height: 68px;
+  --touch-target: 40px;
+
+  /* Static cached micro-grain noise texture (SVG feTurbulence) */
+  --glass-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+@media (pointer: coarse) {
+  :root {
+    --touch-target: 44px;
+  }
+}
+
+/* =====================================================================
+ * DARK THEME — Smoked Rose Crystal on Velvet Obsidian
+ * ===================================================================== */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #1D1015;
+  --bg-secondary: #24151C;
+  --bg-elevated: #321B25;
+  --bg-sunken: #160B0F;
+
+  /* Glass material fills */
+  --glass-bg-subtle: rgba(50, 27, 37, 0.42);
+  --glass-bg-pane: rgba(36, 21, 28, 0.62);
+  --glass-bg-lens: rgba(46, 25, 34, 0.60);
+  --glass-bg-crystal: rgba(42, 22, 31, 0.78);
+  --glass-bg-control: rgba(58, 31, 43, 0.56);
+  --glass-bg-control-hover: rgba(78, 41, 57, 0.72);
+  --glass-bg-input: rgba(25, 13, 18, 0.52);
+  --glass-scrim: rgba(14, 6, 9, 0.66);
+
+  /* Sent & received message tint gradients */
+  --bubble-incoming: linear-gradient(155deg, rgba(66, 36, 49, 0.66), rgba(44, 23, 32, 0.78));
+  --bubble-outgoing: linear-gradient(145deg, rgba(146, 62, 83, 0.78), rgba(112, 43, 64, 0.90));
+  --bubble-outgoing-border: rgba(210, 139, 150, 0.36);
+
+  /* Accents (WCAG verified) */
+  --accent-primary: #A64C61;        /* Fill / border / glow (white text: 5.49:1) */
+  --accent-primary-hover: #B8596F;
+  --accent-deep: #702B40;           /* Pressed / deep burgundy fill (#F1DDE0 text: 7.66:1) */
+  --accent-highlight: #D28B96;      /* Interactive text / links (6.92:1 on #1D1015, 5.97:1 on #321B25) */
+  --accent-soft: rgba(166, 76, 97, 0.22);
+  --accent-soft-strong: rgba(166, 76, 97, 0.34);
+
+  /* Text (WCAG AA/AAA verified) */
+  --text-primary: #F1DDE0;          /* 14.21:1 on #1D1015 */
+  --text-secondary: #C9ABB1;        /* 8.74:1 on #1D1015 */
+  --text-tertiary: #A8848C;         /* 5.58:1 on #1D1015, 4.81:1 on #321B25 */
+  --text-on-accent: #FFFFFF;        /* 5.49:1 on #A64C61 */
+  --text-on-bubble: #FFF5F7;
+
+  /* Borders & optical edges */
+  --border-hairline: rgba(241, 221, 224, 0.08);
+  --border-glass: rgba(241, 221, 224, 0.14);
+  --border-specular: rgba(241, 221, 224, 0.28);
+  --border-accent: rgba(210, 139, 150, 0.44);
+  --rim-gradient: linear-gradient(145deg, rgba(241, 221, 224, 0.42) 0%, rgba(210, 139, 150, 0.16) 35%, rgba(112, 43, 64, 0.10) 70%, rgba(241, 221, 224, 0.22) 100%);
+  --sheen-color: rgba(241, 221, 224, 0.14);
+  --sheen-rose: rgba(210, 139, 150, 0.18);
+  --grain-opacity: 0.045;
+
+  /* Semantic status */
+  --status-online: #7AD1A7;         /* 9.60:1 on #24151C */
+  --status-online-soft: rgba(122, 209, 167, 0.16);
+  --status-danger: #F29CA9;         /* 8.43:1 on #24151C */
+  --status-danger-bg: rgba(166, 76, 97, 0.22);
+  --status-danger-border: rgba(242, 156, 169, 0.36);
+  --status-warning: #EBC28B;
+  --status-warning-bg: rgba(235, 194, 139, 0.14);
+  --status-success: #8ED9B4;
+  --status-success-bg: rgba(122, 209, 167, 0.14);
+  --status-success-border: rgba(122, 209, 167, 0.32);
+
+  /* Layered burgundy-tinted shadows + optical top bevel */
+  --shadow-contact: 0 2px 6px rgba(10, 4, 7, 0.42);
+  --shadow-glass-sm:
+    inset 0 1px 0 rgba(241, 221, 224, 0.20),
+    inset 1px 0 0 rgba(241, 221, 224, 0.07),
+    0 8px 24px rgba(10, 4, 7, 0.44),
+    0 2px 6px rgba(10, 4, 7, 0.34);
+  --shadow-glass-md:
+    inset 0 1px 0 rgba(241, 221, 224, 0.26),
+    inset 0 -1px 0 rgba(112, 43, 64, 0.24),
+    0 18px 46px rgba(9, 3, 6, 0.56),
+    0 4px 14px rgba(66, 27, 41, 0.28);
+  --shadow-glass-lg:
+    inset 0 1.5px 0 rgba(241, 221, 224, 0.32),
+    inset 0 -1px 0 rgba(166, 76, 97, 0.22),
+    0 32px 84px rgba(7, 2, 5, 0.72),
+    0 0 42px rgba(166, 76, 97, 0.15);
+  --glow-accent: 0 0 24px rgba(166, 76, 97, 0.36), 0 6px 18px rgba(112, 43, 64, 0.45);
+  --glow-focus: 0 0 0 3px rgba(210, 139, 150, 0.36);
+
+  /* Ambient background orbs */
+  --orb-1: rgba(112, 43, 64, 0.52);
+  --orb-2: rgba(166, 76, 97, 0.28);
+  --orb-3: rgba(210, 139, 150, 0.12);
+  --thread-dot: rgba(241, 221, 224, 0.045);
+  --skeleton-base: rgba(66, 27, 41, 0.48);
+  --skeleton-shine: rgba(210, 139, 150, 0.18);
+  --scrollbar-thumb: rgba(210, 139, 150, 0.22);
+  --scrollbar-thumb-hover: rgba(210, 139, 150, 0.38);
+  --mark-bg: rgba(210, 139, 150, 0.32);
+  --mark-text: #FFF5F7;
+}
+
+/* =====================================================================
+ * LIGHT THEME — Frosted Rose Quartz on Warm Alabaster
+ * ===================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #F8F1F2;
+  --bg-secondary: #F1E5E8;
+  --bg-elevated: #EAD5DA;
+  --bg-sunken: #ECE0E3;
+
+  /* Glass material fills */
+  --glass-bg-subtle: rgba(255, 250, 251, 0.62);
+  --glass-bg-pane: rgba(248, 241, 242, 0.72);
+  --glass-bg-lens: rgba(255, 250, 251, 0.66);
+  --glass-bg-crystal: rgba(255, 251, 252, 0.84);
+  --glass-bg-control: rgba(255, 250, 251, 0.70);
+  --glass-bg-control-hover: rgba(255, 255, 255, 0.88);
+  --glass-bg-input: rgba(255, 252, 252, 0.78);
+  --glass-scrim: rgba(48, 27, 34, 0.34);
+
+  /* Sent & received message tint gradients */
+  --bubble-incoming: linear-gradient(155deg, rgba(255, 252, 253, 0.88), rgba(241, 229, 232, 0.80));
+  --bubble-outgoing: linear-gradient(145deg, #7B3148, #632438);
+  --bubble-outgoing-border: rgba(112, 43, 64, 0.40);
+
+  /* Accents (WCAG verified) */
+  --accent-primary: #702B40;        /* 8.94:1 on #F8F1F2, 7.13:1 on #EAD5DA */
+  --accent-primary-hover: #5C2234;
+  --accent-deep: #421B29;
+  --accent-highlight: #702B40;      /* Small interactive text uses #702B40 for guaranteed AA */
+  --accent-rose-visual: #A64C61;    /* Visual borders/icons/glows (4.93:1 on #F8F1F2) */
+  --accent-soft: rgba(112, 43, 64, 0.10);
+  --accent-soft-strong: rgba(112, 43, 64, 0.18);
+
+  /* Text (WCAG AA/AAA verified) */
+  --text-primary: #301B22;          /* 14.44:1 on #F8F1F2, 11.51:1 on #EAD5DA */
+  --text-secondary: #6B4A54;        /* 6.90:1 on #F8F1F2, 5.50:1 on #EAD5DA */
+  --text-tertiary: #6B4A54;         /* Unified for safe >= 5.5:1 even on #EAD5DA */
+  --text-on-accent: #F8F1F2;        /* 8.94:1 on #702B40 */
+  --text-on-bubble: #FCF6F7;
+
+  /* Borders & optical edges */
+  --border-hairline: rgba(66, 27, 41, 0.08);
+  --border-glass: rgba(66, 27, 41, 0.13);
+  --border-specular: rgba(255, 255, 255, 0.90);
+  --border-accent: rgba(112, 43, 64, 0.34);
+  --rim-gradient: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(210, 139, 150, 0.28) 38%, rgba(112, 43, 64, 0.12) 72%, rgba(255, 255, 255, 0.72) 100%);
+  --sheen-color: rgba(255, 255, 255, 0.56);
+  --sheen-rose: rgba(210, 139, 150, 0.24);
+  --grain-opacity: 0.025;
+
+  /* Semantic status */
+  --status-online: #1F6F4E;         /* 5.48:1 on #F8F1F2 */
+  --status-online-soft: rgba(31, 111, 78, 0.12);
+  --status-danger: #9E2640;         /* 6.72:1 on #F8F1F2 */
+  --status-danger-bg: rgba(158, 38, 64, 0.09);
+  --status-danger-border: rgba(158, 38, 64, 0.26);
+  --status-warning: #8A5A1A;
+  --status-warning-bg: rgba(138, 90, 26, 0.10);
+  --status-success: #1F6F4E;
+  --status-success-bg: rgba(31, 111, 78, 0.10);
+  --status-success-border: rgba(31, 111, 78, 0.24);
+
+  /* Layered burgundy-tinted shadows + crisp white Fresnel bevel */
+  --shadow-contact: 0 2px 6px rgba(66, 27, 41, 0.08);
+  --shadow-glass-sm:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(112, 43, 64, 0.06),
+    0 6px 18px rgba(66, 27, 41, 0.08),
+    0 1px 3px rgba(66, 27, 41, 0.05);
+  --shadow-glass-md:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(166, 76, 97, 0.10),
+    0 16px 38px rgba(66, 27, 41, 0.12),
+    0 3px 10px rgba(66, 27, 41, 0.06);
+  --shadow-glass-lg:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(166, 76, 97, 0.14),
+    0 28px 68px rgba(66, 27, 41, 0.16),
+    0 0 32px rgba(166, 76, 97, 0.09);
+  --glow-accent: 0 0 20px rgba(112, 43, 64, 0.18), 0 6px 16px rgba(112, 43, 64, 0.24);
+  --glow-focus: 0 0 0 3px rgba(166, 76, 97, 0.30);
+
+  /* Ambient background orbs */
+  --orb-1: rgba(210, 139, 150, 0.44);
+  --orb-2: rgba(166, 76, 97, 0.18);
+  --orb-3: rgba(255, 255, 255, 0.72);
+  --thread-dot: rgba(66, 27, 41, 0.055);
+  --skeleton-base: rgba(210, 139, 150, 0.24);
+  --skeleton-shine: rgba(255, 250, 251, 0.85);
+  --scrollbar-thumb: rgba(112, 43, 64, 0.18);
+  --scrollbar-thumb-hover: rgba(112, 43, 64, 0.32);
+  --mark-bg: rgba(210, 139, 150, 0.42);
+  --mark-text: #301B22;
+}
+

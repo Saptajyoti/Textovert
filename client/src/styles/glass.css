@@ -1,0 +1,210 @@
+/* Burgundy Rose Liquid Glass — Optical Material System
+ * Five disciplined material tiers. Backdrop-filter is NEVER animated and is
+ * intentionally omitted from scrollable message bubbles & list rows (.glass-tint).
+ */
+
+/* Tier 1: Architectural smoked sheet (rail, sidebar, header, search drawer) */
+.glass-pane {
+  background-color: var(--glass-bg-pane);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, transparent 48%, rgba(112, 43, 64, 0.06) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border-color: var(--border-glass);
+}
+
+/* Tier 2: Thick polished optical lens (composer capsule, hero preview, auth card) */
+.glass-lens {
+  position: relative;
+  background-color: var(--glass-bg-lens);
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(210, 139, 150, 0.04) 42%, rgba(66, 27, 41, 0.08) 100%);
+  backdrop-filter: blur(24px) saturate(175%) contrast(1.03);
+  -webkit-backdrop-filter: blur(24px) saturate(175%) contrast(1.03);
+  box-shadow: var(--shadow-glass-md);
+  border: 1px solid transparent;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Masked directional Fresnel edge ring */
+.glass-lens::after,
+.glass-crystal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--rim-gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Static subtle micro-grain overlay preventing flat gradient banding */
+.glass-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--glass-grain);
+  background-size: 160px 160px;
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+/* Tier 3: Elevated modal prism (dialogs, drawers, popovers) */
+.glass-crystal {
+  position: relative;
+  background-color: var(--glass-bg-crystal);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.10) 0%, rgba(210, 139, 150, 0.03) 38%, rgba(66, 27, 41, 0.10) 100%);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: var(--shadow-glass-lg);
+  border: 1px solid transparent;
+  isolation: isolate;
+}
+
+/* Tier 4: Liquid-filled tinted glass (NO backdrop-filter — fast 60-120fps scroll) */
+.glass-tint {
+  background-color: var(--glass-bg-subtle);
+  background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.07) 0%, transparent 55%, rgba(66, 27, 41, 0.05) 100%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass-sm);
+}
+
+/* Tier 5: Tactile glass control pill / button */
+.glass-control {
+  background-color: var(--glass-bg-control);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.08), transparent 60%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass-sm);
+}
+
+/* Local GPU-composited pointer specular sheen (never updates :root, never animates blur) */
+.sheen-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sheen-color) 0%, var(--sheen-rose) 32%, transparent 68%);
+  transform: translate3d(var(--sx, -400px), var(--sy, -400px), 0) translate(-50%, -50%);
+  opacity: var(--so, 0);
+  transition: opacity var(--dur-base) var(--ease-liquid);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .sheen-layer {
+    display: none;
+  }
+}
+
+/* Ambient lighting mesh backdrop (GPU-composited radial orbs, zero WebGL overhead) */
+.ambient-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg-canvas);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  will-change: transform;
+}
+
+.ambient-orb-1 {
+  width: 58vw;
+  height: 58vw;
+  max-width: 780px;
+  max-height: 780px;
+  top: -18%;
+  left: -12%;
+  background: radial-gradient(circle, var(--orb-1) 0%, transparent 68%);
+  animation: orb-drift-1 26s ease-in-out infinite alternate;
+}
+
+.ambient-orb-2 {
+  width: 52vw;
+  height: 52vw;
+  max-width: 680px;
+  max-height: 680px;
+  right: -14%;
+  bottom: -20%;
+  background: radial-gradient(circle, var(--orb-2) 0%, transparent 68%);
+  animation: orb-drift-2 30s ease-in-out infinite alternate;
+}
+
+.ambient-orb-3 {
+  width: 40vw;
+  height: 40vw;
+  max-width: 520px;
+  max-height: 520px;
+  top: 22%;
+  left: 38%;
+  background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
+  animation: orb-drift-3 24s ease-in-out infinite alternate;
+}
+
+/* Progressive-enhancement SVG optical refraction (Chromium only via JS data-attr) */
+:root[data-svg-refract="true"] .glass-refract {
+  backdrop-filter: url(#textovert-lens-refract) blur(16px) saturate(180%) contrast(1.04);
+  -webkit-backdrop-filter: url(#textovert-lens-refract) blur(16px) saturate(180%) contrast(1.04);
+}
+
+/* Reduced transparency accessibility fallback */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-pane,
+  .glass-lens,
+  .glass-crystal,
+  .glass-tint,
+  .glass-control {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: var(--bg-elevated) !important;
+    border-color: var(--border-glass) !important;
+  }
+
+  .glass-pane {
+    background-color: var(--bg-secondary) !important;
+  }
+
+  .sheen-layer,
+  .ambient-orb-3 {
+    display: none;
+  }
+}
+
+/* High contrast / forced colors mode */
+@media (forced-colors: active) {
+  .glass-pane,
+  .glass-lens,
+  .glass-crystal,
+  .glass-tint,
+  .glass-control {
+    border: 1px solid CanvasText !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  .glass-lens::after,
+  .glass-crystal::after,
+  .sheen-layer {
+    display: none;
+  }
+}
+

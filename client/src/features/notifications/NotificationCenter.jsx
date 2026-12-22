@@ -26,28 +26,40 @@ export default function NotificationCenter({
 }) {
   if (!open) return null
   return (
-    <section className="notification-panel" aria-label="Notifications">
+    <section className="notification-panel glass-crystal glass-grain" aria-label="Notifications">
       <header className="notification-panel-header">
-        <div><span className="eyebrow">YOUR UPDATES</span><h2>Notifications</h2></div>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Close notifications"><X size={17} /></button>
+        <div>
+          <span className="eyebrow">YOUR UPDATES</span>
+          <h2>Notifications</h2>
+        </div>
+        <button type="button" className="icon-btn" onClick={onClose} aria-label="Close notifications">
+          <X size={18} />
+        </button>
       </header>
       <div className="notification-panel-actions">
         <span>{unreadCount ? `${unreadCount} unread` : 'All caught up'}</span>
-        <button type="button" onClick={onMarkAllRead} disabled={!unreadCount}>Mark all read</button>
+        <button type="button" onClick={onMarkAllRead} disabled={!unreadCount}>
+          Mark all read
+        </button>
       </div>
       {error && <p className="notification-error" role="alert">{error}</p>}
       {loading ? (
-        <p className="notification-empty"><LoaderCircle className="loading-icon" size={16} /> Loading notifications…</p>
+        <p className="notification-empty">
+          <LoaderCircle className="loading-icon" size={16} aria-hidden="true" /> Loading notifications…
+        </p>
       ) : notifications.length ? (
-        <div className="notification-items">
+        <div className="notification-items custom-scroll">
           {notifications.map((notification) => (
-            <article className={`notification-item${notification.read_at ? '' : ' notification-unread'}`} key={notification.id}>
+            <article
+              className={`notification-item${notification.read_at ? '' : ' notification-unread'}`}
+              key={notification.id}
+            >
               <button
                 type="button"
                 className="notification-item-open"
                 onClick={() => onActivate(notification)}
               >
-                <span className="notification-item-icon"><Bell size={15} /></span>
+                <span className="notification-item-icon"><Bell size={15} aria-hidden="true" /></span>
                 <span className="notification-item-copy">
                   <strong>{notification.actor_display_name || `@${notification.actor_username}`}</strong>
                   <span>{describeNotification(notification)}</span>
@@ -61,7 +73,9 @@ export default function NotificationCenter({
                   onClick={() => onMarkRead(notification.id)}
                   aria-label="Mark notification as read"
                   title="Mark as read"
-                ><Check size={15} /></button>
+                >
+                  <Check size={15} />
+                </button>
               )}
             </article>
           ))}
@@ -69,7 +83,11 @@ export default function NotificationCenter({
       ) : (
         <p className="notification-empty">No notifications yet. New messages and invitations will appear here.</p>
       )}
-      {notifications.length > 0 && !unreadCount && <p className="notification-read-note"><CheckCheck size={14} /> All recent notifications are read</p>}
+      {notifications.length > 0 && !unreadCount && (
+        <p className="notification-read-note">
+          <CheckCheck size={15} aria-hidden="true" /> All recent notifications are read
+        </p>
+      )}
     </section>
   )
 }
